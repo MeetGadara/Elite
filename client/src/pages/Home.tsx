@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
@@ -40,20 +41,32 @@ export default function Home() {
 
         <ProductSection />
 
-        {/* Brand Statement / Texture Section */}
-        <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
-            <div className="absolute inset-0 z-0">
-                <img src={imgTexture} alt="Texture" className="w-full h-full object-cover opacity-80" />
-            </div>
-            <div className="absolute inset-0 z-10 bg-black/40 backdrop-blur-[2px]"></div>
-            
-            <div className="relative z-20 max-w-4xl px-6 text-center text-white">
-                <h2 className="text-5xl md:text-7xl font-display font-bold uppercase tracking-tighter mb-8 leading-none">
-                    The Future <br/> Is <span className="text-primary">Fluid</span>
-                </h2>
-                <p className="text-xl font-serif italic opacity-90">
-                    "Fashion is not just what you wear. It is the physics of your identity."
-                </p>
+        {/* CTA Section */}
+        <section className="py-24 px-6 bg-black text-white">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div className="flex flex-col justify-center">
+                    <h2 className="text-6xl md:text-7xl font-display font-black uppercase tracking-tighter mb-6">
+                        Explore
+                    </h2>
+                    <p className="text-lg text-neutral-300 mb-8">
+                        Discover our curated collections and premium product selection.
+                    </p>
+                    <div className="flex flex-col md:flex-row gap-4">
+                        <Link href="/collections">
+                            <a className="px-8 py-4 bg-primary text-white font-bold uppercase tracking-widest text-sm hover:opacity-90 transition-opacity text-center">
+                                View Collections
+                            </a>
+                        </Link>
+                        <Link href="/shop">
+                            <a className="px-8 py-4 border-2 border-white text-white font-bold uppercase tracking-widest text-sm hover:bg-white hover:text-black transition-colors text-center">
+                                Shop All
+                            </a>
+                        </Link>
+                    </div>
+                </div>
+                <div className="relative h-[400px] overflow-hidden">
+                    <img src={imgTexture} alt="Texture" className="w-full h-full object-cover" />
+                </div>
             </div>
         </section>
 
